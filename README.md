@@ -7,6 +7,12 @@ A single Next.js site that holds the whole IRONIX Web Development assessment (Ro
 
 Every audit claim is traced to an evidence ID in [`docs/research.md`](docs/research.md) (observed 7 Dec 2026). Anything not observed is labelled *Assumption*.
 
+**Links**
+- Live demo: https://ironix-web-assessment.vercel.app
+- Prototype: https://ironix-web-assessment.vercel.app/prototype
+- SEO report (PDF, 3 pages): https://ironix-web-assessment.vercel.app/ironix-seo-report.pdf
+- Walkthrough video: https://ironix-web-assessment.vercel.app/ironix-walkthrough.mp4
+
 | Route | What |
 |---|---|
 | `/` | The portal: live scan hero → audit explorer → draggable impact/effort matrix → roadmap → AI discovery → proof (Liquid + live JSON-LD generator) → proposals → prototype → integration → submission centre. Press **Ctrl/⌘ K** for the command palette, or click **Guided tour**. |
