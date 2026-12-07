@@ -162,7 +162,7 @@ export default function Matrix() {
         </div>
         <aside className="lg:col-span-4" aria-label="Selected task">
           {sel ? (
-            <div className="border-2 border-forge bg-bone p-5">
+            <div data-tilt="6" className="relative border-2 border-forge bg-bone p-5">
               <p className="font-mono text-xs text-forge/70">
                 {sel.id} · fixes {sel.finding} · {quadrant(pos[sel.id]).label}
               </p>

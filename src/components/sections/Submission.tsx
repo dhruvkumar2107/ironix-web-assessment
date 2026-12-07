@@ -66,7 +66,7 @@ export default function Submission() {
                 className="aspect-video w-full border-2 border-forge bg-forge"
                 aria-label="Walkthrough video of the portal and the Pack Builder prototype"
               />
-              <figcaption className="mt-2 font-mono text-xs text-forge/70">Walkthrough, about 5½ minutes, with captions on screen</figcaption>
+              <figcaption className="mt-2 font-mono text-xs text-forge/70">Walkthrough, about 5 minutes, narrated in on-screen captions</figcaption>
             </figure>
           )}
           <div className="mt-8 flex flex-wrap gap-3">

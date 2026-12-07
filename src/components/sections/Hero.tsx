@@ -4,6 +4,8 @@ import Image from "next/image";
 import { animate, m, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import audit from "@/data/audit.json";
 import shot from "../../../public/ironix/home-1440.png";
+import Embers from "../three/Embers";
+import HeroTank from "../three/HeroTank";
 
 type Pin = { key: string; x: number; y: number; label: string; finding?: string; positive?: boolean };
 
@@ -71,7 +73,10 @@ export default function Hero() {
 
   return (
     <section id="scan" aria-labelledby="scan-title" className="grid-paper relative overflow-hidden pt-14">
-      <div className="mx-auto grid max-w-[1360px] gap-10 px-5 pb-16 pt-10 sm:px-8 md:pt-16 lg:grid-cols-12 lg:gap-8">
+      {/* Forge glow + WebGL embers behind everything */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_75%_100%,rgba(216,14,24,0.22),transparent_70%),radial-gradient(ellipse_45%_40%_at_15%_90%,rgba(255,178,36,0.14),transparent_70%)]" />
+      <Embers />
+      <div className="relative mx-auto grid max-w-[1360px] gap-10 px-5 pb-16 pt-10 sm:px-8 md:pt-16 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5 lg:pt-6">
           <p className="font-mono text-xs text-ash">
             <span className="text-ember">Sheet 00</span> / Round 02 submission · Tejas · 7 Dec 2026
@@ -101,10 +106,10 @@ export default function Hero() {
           </dl>
           <p className="mt-2 font-mono text-[11px] text-ash">*Lighthouse mobile lab score, homepage, one run. Not field data.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#audit" className="bg-ember px-5 py-3 font-semibold text-forge transition-transform hover:-translate-y-0.5">
+            <a href="#audit" data-magnetic className="shine bg-ember px-5 py-3 font-semibold text-forge shadow-[0_10px_40px_-10px_rgba(255,178,36,0.7)]">
               Read the audit
             </a>
-            <a href="#prototype" className="border border-bone/30 px-5 py-3 font-semibold text-bone hover:border-bone">
+            <a href="#prototype" data-magnetic className="border border-bone/30 bg-forge/40 px-5 py-3 font-semibold text-bone backdrop-blur-sm hover:border-bone">
               Try the prototype
             </a>
             <button
@@ -120,8 +125,9 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
-          <div ref={frameRef} data-tour="scan" className="relative border border-bone/20 bg-iron shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+        <div className="relative lg:col-span-7">
+          <HeroTank className="absolute -bottom-16 -right-6 z-20 hidden h-[300px] w-[240px] lg:block xl:-right-14" />
+          <div ref={frameRef} data-tour="scan" data-tilt="5" className="relative border border-bone/20 bg-iron shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
             {/* Browser chrome */}
             <div className="flex items-center gap-3 border-b border-bone/10 px-3 py-2">
               <span className="flex gap-1.5" aria-hidden="true">

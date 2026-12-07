@@ -34,8 +34,9 @@ export default function PrototypeSection() {
       }
     >
       <div className="grid items-start gap-10 lg:grid-cols-12">
-        <div data-tour="prototype" className="mx-auto w-full max-w-[400px] lg:col-span-5">
-          <div className="rounded-[2.6rem] border border-bone/25 bg-iron p-3 shadow-[0_40px_90px_-40px_rgba(0,0,0,1)]">
+        <div data-tour="prototype" className="relative mx-auto w-full max-w-[400px] lg:col-span-5">
+          <div aria-hidden="true" className="halo pointer-events-none absolute -inset-10 rounded-full opacity-60" />
+          <div className="relative rounded-[2.6rem] border border-bone/25 bg-iron p-3 shadow-[0_40px_90px_-40px_rgba(0,0,0,1)]">
             <div className="relative h-[760px] overflow-hidden rounded-[2rem] border border-bone/10">
               <PackBuilder mode="embedded" />
             </div>

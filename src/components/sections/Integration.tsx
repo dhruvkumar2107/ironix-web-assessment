@@ -17,7 +17,7 @@ export default function Integration() {
     >
       <ol data-tour="integration" className="grid gap-px bg-bone/10 md:grid-cols-3">
         {STEPS.map(([k, v], i) => (
-          <li key={k} className="bg-forge p-5">
+          <li key={k} data-tilt="7" className="relative bg-forge p-5">
             <p className="flex items-baseline gap-3">
               <span className="display text-3xl text-ember">{i + 1}</span>
               <span className="font-semibold">{k}</span>

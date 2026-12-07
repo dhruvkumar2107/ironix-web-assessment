@@ -1,9 +1,10 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, animate, m, useReducedMotion } from "framer-motion";
 import catalog from "@/data/catalog.json";
 import { cartTotals, lineLimit, useCart, useCartHydration } from "@/lib/cart";
 import {
+  PRODUCTS,
   COLORS,
   SIZES,
   colorName,
@@ -19,11 +20,44 @@ import {
   type SizeId,
 } from "@/lib/pack";
 import CartDrawer from "./CartDrawer";
+import PackStage3D, { type PackStageHandle } from "../three/PackStage3D";
 import FitFinder from "./FitFinder";
 import Tank from "./Tank";
 
 const hex = (id: ColorId) => COLORS.find((c) => c.id === id)!.hex;
 const TIERS = catalog.tiers as Record<string, { label: string; price: number; compareAt: number }>;
+
+/** Ready-made packs. Each must be a real ironix.in product (checked against the catalogue). */
+const PRESETS: { name: string; colors: ColorId[] }[] = [
+  { name: "Classic", colors: ["black", "white"] },
+  { name: "Forest & wine", colors: ["green", "maroon"] },
+  { name: "Night shift", colors: ["black", "maroon", "green"] },
+  { name: "All-rounder", colors: ["black", "white", "green"] },
+].filter((p) => findProduct(p.colors as ColorId[])) as { name: string; colors: ColorId[] }[];
+
+/** Price that counts up/down to its new value. */
+function CountUp({ value, className = "" }: { value: number; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const prev = useRef(value);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (reduce || prev.current === value) {
+      el.textContent = formatINR(value);
+      prev.current = value;
+      return;
+    }
+    const ctl = animate(prev.current, value, { duration: 0.6, ease: [0.2, 0.7, 0.1, 1], onUpdate: (v) => (el.textContent = formatINR(Math.round(v))) });
+    prev.current = value;
+    return () => ctl.stop();
+  }, [value, reduce]);
+  return (
+    <span ref={ref} className={className}>
+      {formatINR(value)}
+    </span>
+  );
+}
 
 function Burst({ k }: { k: number }) {
   // Small celebratory burst on add-to-cart. Skipped for reduced motion by the caller.
@@ -55,6 +89,7 @@ export default function PackBuilder({ mode }: { mode: "embedded" | "page" }) {
   const [burst, setBurst] = useState(0);
   const [shareState, setShareState] = useState<"idle" | "copied" | "failed">("idle");
   const loadedRef = useRef(false);
+  const stageRef = useRef<PackStageHandle>(null);
   const { lines, add, setOpen } = useCart();
   const t = cartTotals(lines);
   const uid = mode === "page" ? "pg" : "em";
@@ -119,6 +154,23 @@ export default function PackBuilder({ mode }: { mode: "embedded" | "page" }) {
     setMsg({ tone: "ok", text: `Switched to ${a.label}${a.size ? ` in ${a.size}` : ""}.` });
   };
 
+  const applyPreset = (cs: ColorId[]) => {
+    setColors(cs);
+    setQty(1);
+    setMsg({ tone: "ok", text: `${findProduct(cs)?.title ?? "Pack"} loaded.` });
+  };
+  const surprise = () => {
+    const multi = PRODUCTS.filter((p) => p.colors.length > 1);
+    const p = multi[Math.floor(Math.random() * multi.length)];
+    const inStock = SIZES.map((x) => x.id).filter((sz) => stockOf(p.handle, sz) > 0);
+    const sz = size && inStock.includes(size) ? size : inStock[Math.floor(Math.random() * inStock.length)] ?? null;
+    setColors(p.colors);
+    if (sz) setSize(sz);
+    setQty(1);
+    setMsg({ tone: "ok", text: `Surprise: ${p.title}${sz ? `, size ${sz}` : ""}.` });
+    stageRef.current?.spin();
+  };
+
   const addToCart = () => {
     if (result.status !== "ok") return;
     const r = add(result.product.handle, result.size, qty);
@@ -131,6 +183,7 @@ export default function PackBuilder({ mode }: { mode: "embedded" | "page" }) {
       text: r.capped ? `Added, but capped at ${r.qty} in cart: max ${lineLimit(result.product.handle, result.size)} per order.` : `Added ${result.product.title}, size ${result.size}.`,
     });
     if (!reduce) setBurst((b) => b + 1);
+    stageRef.current?.spin();
     setOpen(true);
   };
 
@@ -163,14 +216,55 @@ export default function PackBuilder({ mode }: { mode: "embedded" | "page" }) {
         </p>
         <button type="button" onClick={() => setOpen(true)} className="relative flex items-center gap-2 border border-bone/25 px-3 py-1.5 text-sm hover:border-ember" >
           Cart
-          <span className="min-w-5 bg-ember px-1 text-center font-mono text-xs text-forge">{ready ? t.count : 0}</span>
+          <m.span
+            key={ready ? t.count : 0}
+            initial={reduce ? false : { scale: 1.8, rotate: -12 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: "spring", stiffness: 500, damping: 14 }}
+            className="min-w-5 bg-ember px-1 text-center font-mono text-xs text-forge"
+          >
+            {ready ? t.count : 0}
+          </m.span>
           <span className="sr-only"> items, open cart</span>
         </button>
       </div>
 
       <div className="code-scroll flex-1 overflow-y-auto px-4 pb-10 pt-5">
+        <PackStage3D
+          ref={stageRef}
+          hexes={colors.map(hex)}
+          label={colors.length ? `Preview of your pack: ${colors.map(colorName).join(", ")}.` : "Empty pack preview."}
+        />
+
+        {/* Quick packs */}
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Quick packs">
+          <button
+            type="button"
+            onClick={surprise}
+            className="shrink-0 border border-ember/60 bg-ember/10 px-3 py-1.5 text-xs font-semibold text-ember transition-colors hover:bg-ember hover:text-forge"
+          >
+            <span aria-hidden="true">🎲 </span>Surprise me
+          </button>
+          {PRESETS.map((pr) => (
+            <button
+              key={pr.name}
+              type="button"
+              onClick={() => applyPreset(pr.colors)}
+              aria-label={`${pr.name} pack: ${pr.colors.map(colorName).join(" + ")}`}
+              className="flex shrink-0 items-center gap-1.5 border border-bone/20 px-2.5 py-1.5 text-xs transition-colors hover:border-bone/60"
+            >
+              <span className="flex -space-x-1" aria-hidden="true">
+                {pr.colors.map((c, i) => (
+                  <i key={i} className="h-3 w-3 rounded-full ring-1 ring-bone/40" style={{ background: hex(c) }} />
+                ))}
+              </span>
+              {pr.name}
+            </button>
+          ))}
+        </div>
+
         {/* Step 1 */}
-        <H className="font-mono text-[11px] text-ash">1 · Pick up to 3 tanks (repeats allowed)</H>
+        <H className="mt-5 font-mono text-[11px] text-ash">1 · Pick up to 3 tanks (repeats allowed)</H>
         <div className="mt-3 grid grid-cols-4 gap-2">
           {COLORS.map((c) => (
             <button
@@ -179,10 +273,13 @@ export default function PackBuilder({ mode }: { mode: "embedded" | "page" }) {
               onClick={() => pick(c.id)}
               aria-label={`Add ${c.name}`}
               aria-disabled={colors.length >= 3}
-              className={`group flex flex-col items-center border px-1 pb-2 pt-3 transition-colors ${colors.length >= 3 ? "border-bone/10 opacity-50" : "border-bone/20 hover:border-ember"}`}
+              data-tilt="16"
+              style={{ ["--glow" as string]: c.hex === "#151515" ? "#6b6b6b" : c.hex }}
+              className={`group relative flex flex-col items-center overflow-hidden border bg-gradient-to-b from-iron to-forge px-1 pb-2 pt-3 transition-colors ${colors.length >= 3 ? "border-bone/10 opacity-50" : "border-bone/20 hover:border-ember"}`}
             >
-              <Tank hex={c.hex} size={44} className="transition-transform group-hover:-translate-y-0.5" />
-              <span className="mt-1 text-xs">{c.name}</span>
+              <span aria-hidden="true" className="pointer-events-none absolute inset-x-2 bottom-3 h-8 rounded-full opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-80" style={{ background: "var(--glow)" }} />
+              <Tank hex={c.hex} size={44} className="relative transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
+              <span className="relative mt-1 text-xs">{c.name}</span>
             </button>
           ))}
         </div>
@@ -298,11 +395,19 @@ export default function PackBuilder({ mode }: { mode: "embedded" | "page" }) {
           {result.status === "ok" && (
             <div className="mt-3">
               <p className="flex items-baseline gap-2">
-                <span className="display text-3xl">{formatINR(result.product.price)}</span>
+                <CountUp value={result.product.price} className="display text-3xl" />
                 <span className="text-sm text-ash line-through">{formatINR(result.product.compareAt)}</span>
                 <span className="text-sm text-greensoft">save {formatINR(result.saving)}</span>
               </p>
-              <p className="text-xs text-ash">
+              <div className="mt-2 h-1.5 overflow-hidden bg-bone/10" role="img" aria-label={`Saving ${Math.round((result.saving / result.product.compareAt) * 100)}% against the compare-at price`}>
+                <m.div
+                  className="h-full bg-gradient-to-r from-greensoft to-ember"
+                  initial={false}
+                  animate={{ width: `${Math.round((result.saving / result.product.compareAt) * 100) * 2.5}%` }}
+                  transition={{ type: "spring", stiffness: 120, damping: 20 }}
+                />
+              </div>
+              <p className="mt-2 text-xs text-ash">
                 {formatINR(result.perPiece)} per tank · size {result.size}
                 {result.stock <= 3 ? <span className="text-ember"> · only {result.stock} left (sample stock)</span> : null}
               </p>
@@ -327,7 +432,7 @@ export default function PackBuilder({ mode }: { mode: "embedded" | "page" }) {
                     +
                   </button>
                 </div>
-                <button type="button" onClick={addToCart} className="relative h-10 flex-1 bg-ember font-semibold text-forge transition-transform active:scale-[0.98]">
+                <button type="button" onClick={addToCart} className="shine relative h-10 flex-1 bg-ember font-semibold text-forge transition-transform active:scale-[0.98]">
                   Add to cart · {formatINR(result.product.price * qty)}
                   {burst ? <Burst k={burst} /> : null}
                 </button>

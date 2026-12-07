@@ -26,3 +26,21 @@ export function onFirstScrollIntent(fn: () => void): () => void {
   evs.forEach((e) => window.addEventListener(e, fire, { passive: true, once: true }));
   return off;
 }
+
+/**
+ * Run fn once on the first sign of a real visitor (pointer move or press, key, touch, wheel, scroll).
+ * Used to load heavy visual extras (three.js) after first paint without blocking it.
+ */
+export function onUserIntent(fn: () => void): () => void {
+  let fired = false;
+  const evs = ["pointermove", "pointerdown", "keydown", "touchstart", "wheel", "scroll"] as const;
+  const fire = () => {
+    if (fired) return;
+    fired = true;
+    off();
+    fn();
+  };
+  const off = () => evs.forEach((e) => window.removeEventListener(e, fire));
+  evs.forEach((e) => window.addEventListener(e, fire, { passive: true, once: true }));
+  return off;
+}
