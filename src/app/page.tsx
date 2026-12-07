@@ -14,6 +14,7 @@ import Proposals from "@/components/sections/Proposals";
 import PrototypeSection from "@/components/sections/PrototypeSection";
 import Integration from "@/components/sections/Integration";
 import Submission from "@/components/sections/Submission";
+import Walkthrough from "@/components/sections/Walkthrough";
 
 export default function Home() {
   return (
@@ -49,6 +50,9 @@ export default function Home() {
         </Suspense>
         <Suspense>
           <Submission />
+        </Suspense>
+        <Suspense>
+          <Walkthrough />
         </Suspense>
       </main>
       <Footer />

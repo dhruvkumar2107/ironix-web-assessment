@@ -55,20 +55,9 @@ export default function Submission() {
             <LinkRow label="Live demo" href={LINKS.demo} note="set NEXT_PUBLIC_SITE_URL" />
             {LINKS.video && <LinkRow label="Walkthrough video" href={LINKS.video} note="set NEXT_PUBLIC_VIDEO_URL" />}
           </div>
-          {LINKS.video && (
-            <figure className="mt-8">
-              <video
-                controls
-                preload="none"
-                playsInline
-                poster="/ironix/walkthrough-poster.jpg"
-                src={LINKS.video}
-                className="aspect-video w-full border-2 border-forge bg-forge"
-                aria-label="Walkthrough video of the portal and the Pack Builder prototype"
-              />
-              <figcaption className="mt-2 font-mono text-xs text-forge/70">Walkthrough, about 5 minutes, narrated in on-screen captions</figcaption>
-            </figure>
-          )}
+          <a href="#walkthrough" className="mt-4 inline-block font-mono text-xs underline underline-offset-4 hover:text-red">
+            Watch the walkthrough video (Sheet 10) ↓
+          </a>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="/ironix-seo-report.pdf" download className="bg-forge px-5 py-3 font-semibold text-bone hover:bg-red">
               Download SEO report (PDF, 3 pages)

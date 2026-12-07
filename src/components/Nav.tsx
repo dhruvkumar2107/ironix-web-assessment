@@ -45,17 +45,17 @@ export default function Nav() {
             <span className="font-mono text-xs text-ember">R02</span>
           </Link>
           <nav aria-label="Sheets" className="ml-4 hidden flex-1 lg:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center gap-0.5 xl:gap-1">
               {SECTIONS.slice(1).map((s) => (
                 <li key={s.id}>
                   <a
                     href={`#${s.id}`}
                     aria-current={active === s.id ? "true" : undefined}
-                    className={`rounded-sm px-2 py-1.5 text-[13px] transition-colors ${
+                    className={`whitespace-nowrap rounded-sm px-1.5 py-1.5 text-[13px] transition-colors xl:px-2 ${
                       active === s.id ? "bg-bone text-forge" : "text-bone/75 hover:text-bone"
                     }`}
                   >
-                    <span className="mr-1 font-mono text-[10px] opacity-70">{s.n}</span>
+                    <span className="mr-1 hidden font-mono text-[10px] opacity-70 xl:inline">{s.n}</span>
                     {s.label}
                   </a>
                 </li>
@@ -65,7 +65,7 @@ export default function Nav() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="ml-auto flex items-center gap-2 rounded-sm border border-bone/25 px-3 py-1.5 text-sm text-bone/85 hover:border-ember hover:text-bone lg:ml-0"
+            className="ml-auto flex shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-bone/25 px-3 py-1.5 text-sm text-bone/85 hover:border-ember hover:text-bone lg:ml-0"
             aria-haspopup="dialog"
           >
             Jump to
