@@ -1,0 +1,50 @@
+{
+  "_note": "Handles, titles, prices and the size chart were observed on ironix.in on 2026-12-07 (docs/research.md R-02, R-04, R-05, R-08). Stock levels are SAMPLE data invented for the prototype's edge cases, not live inventory.",
+  "currency": "INR",
+  "colors": [
+    { "id": "black", "name": "Black", "hex": "#151515" },
+    { "id": "white", "name": "White", "hex": "#F2EFE8" },
+    { "id": "green", "name": "Green", "hex": "#0B5D3B" },
+    { "id": "maroon", "name": "Maroon", "hex": "#8A1A2E" }
+  ],
+  "sizes": [
+    { "id": "S", "chestIn": [36, 38], "lengthIn": 26 },
+    { "id": "M", "chestIn": [38, 40], "lengthIn": 27 },
+    { "id": "L", "chestIn": [40, 42], "lengthIn": 28 },
+    { "id": "XL", "chestIn": [42, 44], "lengthIn": 28 }
+  ],
+  "fitNote": "Designed for a body-hugging fit. Size up by one for your preferred fit.",
+  "tiers": {
+    "1": { "label": "The Keeper", "price": 1249, "compareAt": 1311 },
+    "2": { "label": "The Keeper Combo", "price": 1799, "compareAt": 2622 },
+    "3": { "label": "The Keeper Pack of 3", "price": 2549, "compareAt": 3933 }
+  },
+  "products": [
+    { "handle": "the-keeper-black", "colors": ["black"] },
+    { "handle": "the-keeper-white", "colors": ["white"] },
+    { "handle": "the-keeper-green", "colors": ["green"] },
+    { "handle": "the-keeper-maroon", "colors": ["maroon"] },
+    { "handle": "ribbed-vests-combo-green-black", "colors": ["green", "black"] },
+    { "handle": "ribbed-vests-combo-green-white", "colors": ["green", "white"] },
+    { "handle": "ribbed-vest-combo-green-maroon", "colors": ["green", "maroon"] },
+    { "handle": "ribbed-vests-combo-black-white", "colors": ["black", "white"] },
+    { "handle": "ribbed-vests-combo-green-green", "colors": ["green", "green"] },
+    { "handle": "ribbed-vests-combo-maroon-black", "colors": ["maroon", "black"] },
+    { "handle": "ribbed-vests-combo-black-black", "colors": ["black", "black"] },
+    { "handle": "ribbed-vests-combo-white-maroon", "colors": ["white", "maroon"] },
+    { "handle": "ribbed-vests-combo-white-white", "colors": ["white", "white"] },
+    { "handle": "ribbed-vests-combo-maroon-maroon", "colors": ["maroon", "maroon"] },
+    { "handle": "the-keeper-black-white-green", "colors": ["black", "white", "green"] },
+    { "handle": "the-keeper-trio-black-maroon-green", "colors": ["black", "maroon", "green"] },
+    { "handle": "the-keeper-trio-green-white-maroon", "colors": ["green", "white", "maroon"] },
+    { "handle": "the-keeper-trio-black-white-maroon", "colors": ["black", "white", "maroon"] }
+  ],
+  "sampleStock": {
+    "the-keeper-white": { "XL": 0 },
+    "ribbed-vests-combo-white-white": { "XL": 0, "L": 2 },
+    "the-keeper-trio-green-white-maroon": { "XL": 0 },
+    "ribbed-vests-combo-maroon-maroon": { "S": 1 }
+  },
+  "defaultStock": 25,
+  "maxPerLine": 5
+}

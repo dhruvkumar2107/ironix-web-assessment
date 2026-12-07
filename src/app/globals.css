@@ -3,25 +3,234 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --grid: rgba(239, 232, 216, 0.045);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: #0a0a0a;
+  color: #efe8d8;
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Grid children may shrink below their content (tables, code) instead of widening the page. */
+.grid > * {
+  min-width: 0;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-feature-settings: "ss01", "tnum";
+  overflow-x: hidden;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+::selection {
+  background: #ffb224;
+  color: #0a0a0a;
+}
+
+/* Engineering-paper grid used on dark sheets */
+.grid-paper {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.grid-paper-bone {
+  background-color: #efe8d8;
+  background-image:
+    linear-gradient(rgba(10, 10, 10, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Visible, consistent focus */
+:focus-visible {
+  outline: 2px solid #ffb224;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-bone :focus-visible {
+  outline-color: #0a0a0a;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: #ffb224;
+  color: #0a0a0a;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Ticks along a ruler edge */
+.ruler {
+  background-image: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 12px);
+  height: 6px;
+  opacity: 0.35;
+}
+
+.display {
+  font-family: var(--font-anton), Impact, sans-serif;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+}
+
+.code-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.code-scroll::-webkit-scrollbar-thumb {
+  background: #2c2925;
+}
+
+/* Code viewer: line numbers via CSS counters (cheap to lay out). */
+.code-numbered code {
+  counter-reset: line;
+}
+.code-line {
+  display: block;
+  white-space: pre;
+  padding-left: 3.25rem;
+  padding-right: 1rem;
+  position: relative;
+}
+.code-line::before {
+  counter-increment: line;
+  content: counter(line);
+  position: absolute;
+  left: 0;
+  width: 2.4rem;
+  text-align: right;
+  color: #a39e92;
+  font-style: normal;
+  user-select: none;
+}
+
+/* Sheet title reveal (class added by ScrollProgress; never applied with reduced motion) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.1, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Giant outlined sheet numeral, the dossier's page number */
+.sheet-num {
+  font-size: clamp(9rem, 26vw, 24rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(239, 232, 216, 0.1);
+  will-change: transform;
+}
+.sheet-num-bone {
+  -webkit-text-stroke: 1px rgba(10, 10, 10, 0.12);
+}
+section.in-view .sheet-num::before,
+.nums-all .sheet-num::before {
+  content: attr(data-n);
+}
+/* Ruler ticks draw in when the sheet arrives (class set by ScrollFx) */
+.sheet-ruler {
+  transform-origin: left;
+}
+.fx .sheet-ruler {
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) 0.15s;
+}
+.fx section.in-view .sheet-ruler {
+  transform: scaleX(1);
+}
+
+/* Skip layout and paint for off-screen sheets until they approach the viewport. */
+.sheet-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px;
+}
+
+.scan-beam {
+  background: linear-gradient(180deg, transparent, rgba(255, 178, 36, 0.12) 40%, rgba(255, 178, 36, 0.9) 50%, rgba(255, 178, 36, 0.12) 60%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ---------- 3-page report ---------- */
+.report-page {
+  width: 210mm;
+  height: 297mm;
+  padding: 11mm 12mm 16mm;
+  overflow: hidden;
+  font-family: var(--font-instrument), Arial, sans-serif;
+}
+.report-code {
+  column-count: 2;
+  column-gap: 5mm;
+  column-rule: 1px solid #ddd;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+@media screen and (max-width: 840px) {
+  .report-page {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow-x: auto;
+    padding: 6mm 5mm 14mm;
+  }
+  .report-code {
+    column-count: 1;
+    overflow-x: auto;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  .report-page {
+    break-after: page;
+    page-break-after: always;
+    margin: 0 !important;
+  }
+  .report-page:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
   }
 }

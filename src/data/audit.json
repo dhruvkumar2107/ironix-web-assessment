@@ -1,0 +1,115 @@
+{
+  "observedOn": "2026-12-07",
+  "findings": [
+    {
+      "id": "A1",
+      "rank": 1,
+      "severity": "critical",
+      "area": "Performance",
+      "title": "Third-party scripts block the mobile main thread for 3 to 4 seconds",
+      "urls": ["https://ironix.in/", "https://ironix.in/products/the-keeper-black"],
+      "observation": "Lighthouse mobile lab run: Performance 44 (home) and 51 (PDP). Total Blocking Time 3,300 ms and 3,970 ms. LCP 5.6 s and 4.0 s. Page weight 4,439 KiB and 4,455 KiB. The heaviest scripts are the Web Pixels sandbox (2.5 s of scripting on home), Razorpay Magic Checkout (0.9 s on PDP), shopify-perf-kit (1.0 s) and fbevents (0.4 s). The DOM has 60 external script tags on home and 83 on the PDP.",
+      "evidence": ["R-40", "R-41", "R-42", "R-43", "R-44"],
+      "why": "Slow, unresponsive mobile pages hurt Core Web Vitals, which feed Google's page-experience signals. They also lose shoppers before the size picker becomes tappable. Lab numbers are directional: no field (CrUX) data was checked.",
+      "fix": [
+        "Online Store › Themes › Customize › App embeds: switch off anything not earning revenue. The Getsitecontrol countdown-timer embed (seen in the page source) is a candidate if it only served the Black Friday sale.",
+        "Settings › Customer events: review the pixels loading today (GTM, GA4, Meta, Merchant Center were all observed) and remove any that duplicate each other. I didn't verify duplicates; that needs Admin access.",
+        "Load Razorpay Magic Checkout only where checkout starts (PDP and cart) if the app allows it. Confirm with the app.",
+        "Give the hero image fetchpriority=\"high\" and a correct sizes attribute, and lazy-load everything below the fold.",
+        "Re-measure with PageSpeed Insights field data after 28 days."
+      ],
+      "impact": 5,
+      "effort": 3,
+      "pin": { "x": 44, "y": 52, "label": "LCP 5.6 s · TBT 3,300 ms" }
+    },
+    {
+      "id": "A2",
+      "rank": 2,
+      "severity": "high",
+      "area": "Metadata",
+      "title": "Meta descriptions render a literal “&#39;” and are cut mid-word",
+      "urls": ["https://ironix.in/", "https://ironix.in/collections/men", "https://ironix.in/collections/combo-ribs"],
+      "observation": "In the live DOM, meta[name=description] contains the text “men&#39;s” (double-escaped), while og:description on the same pages correctly reads “men's”. The homepage description is also hard-truncated: “…everyday perfor...”. The combo-ribs description describes the “Men's Collection”, not combo packs.",
+      "evidence": ["R-20", "R-24", "R-25", "R-29"],
+      "why": "The description is the snippet Google may show under the title. A visible HTML entity and a broken word look careless in the one line that sells the click. It's a sitewide template bug, so one fix repairs every page.",
+      "fix": [
+        "In layout/theme.liquid (or the meta-tags snippet; the exact file is an assumption), output the description once: content=\"{{ page_description | escape }}\". Remove the second escape and any truncate filter.",
+        "Rewrite the combo-ribs collection's SEO description in Admin › Collections › The Keeper Combo Packs › Search engine listing.",
+        "Verify by viewing source on /, /collections/men and /collections/combo-ribs."
+      ],
+      "impact": 3,
+      "effort": 1,
+      "pin": { "x": 6, "y": 15, "label": "<meta description> → men&#39;s" }
+    },
+    {
+      "id": "A3",
+      "rank": 3,
+      "severity": "high",
+      "area": "Headings & targeting",
+      "title": "The homepage H1 is an expired promo and collections have no H1 at all",
+      "urls": ["https://ironix.in/", "https://ironix.in/collections/men", "https://ironix.in/collections/combo-ribs", "https://ironix.in/collections/rib-tanks", "https://ironix.in/pages/faqs"],
+      "observation": "The homepage's only H1 is “Black Friday Drop”, still live on 7 Dec. The title targets “Premium Streetwear & Gym Wear India”, but the whole catalogue is ribbed vests. /collections/men, /combo-ribs, /rib-tanks and /pages/faqs have no H1.",
+      "evidence": ["R-02", "R-20", "R-24", "R-25", "R-26", "R-27", "R-34"],
+      "why": "The H1 and title are the strongest on-page relevance hints. Today the homepage says “Black Friday” instead of “ribbed vests for men”, and the collection pages that should rank for “ribbed vest 2 pack” say nothing in a heading.",
+      "fix": [
+        "Homepage: keep the promo visual, but render its heading as an <h2> (a section setting), and add a permanent H1 such as “Premium ribbed vests for men”.",
+        "Online Store › Preferences: change the homepage title to describe what is sold, e.g. “Men's Ribbed Vests & Gym Tanks | IRONIX India”.",
+        "sections/main-collection-banner.liquid: output <h1>{{ collection.title }}</h1> plus a unique 60 to 120 word intro per collection.",
+        "Add an H1 and a meta description to /pages/faqs."
+      ],
+      "impact": 4,
+      "effort": 2,
+      "pin": { "x": 85, "y": 42, "label": "H1 = “Black Friday Drop”" }
+    },
+    {
+      "id": "A4",
+      "rank": 4,
+      "severity": "medium",
+      "area": "Structured data",
+      "title": "Product and organisation schema is close, but missing merchant fields",
+      "urls": ["https://ironix.in/products/the-keeper-black", "https://ironix.in/products/the-keeper-trio-black-maroon-green", "https://ironix.in/"],
+      "observation": "ProductGroup is present with variants, price, INR and availability. Missing: gtin or mpn, shippingDetails, and a group-level image. Trio variants have no sku. The OnlineStore entity has no sameAs, although the footer links Instagram (@ironixindia) and Facebook. Ratings are correctly absent: Judge.me shows 0 reviews.",
+      "evidence": ["R-09", "R-30", "R-31"],
+      "why": "Complete Product data makes the store eligible for richer merchant listings and gives any parser (Google, Bing, AI shopping surfaces) unambiguous facts. sameAs ties the brand to its social profiles. No rating markup should be added until real reviews exist.",
+      "fix": [
+        "Add SKUs to trio variants in Admin (Products › The Keeper Pack of 3 › Variants).",
+        "Extend the ProductGroup JSON-LD with group image, mpn (from SKU), shippingDetails and a return policy reference (see the Proof section).",
+        "Add sameAs (Instagram, Facebook) to the organisation entity.",
+        "Validate with the Rich Results Test and Schema Markup Validator."
+      ],
+      "impact": 3,
+      "effort": 2,
+      "pin": null
+    },
+    {
+      "id": "A5",
+      "rank": 5,
+      "severity": "medium",
+      "area": "Content & AI discovery",
+      "title": "There is little answerable content: no articles, a thin FAQ and a generic llms.txt",
+      "urls": ["https://ironix.in/blogs/news", "https://ironix.in/pages/faqs", "https://ironix.in/llms.txt"],
+      "observation": "The blog has 0 articles. The FAQ page has no H1 and no meta description, and its sections jump from 4 to 6. /llms.txt is Shopify's generic agent text (identical to /agents.md) with no brand, fit, fabric or return facts. The facts shoppers ask about (220 GSM, 95/5 cotton-elastane, “size up by one”, 48-hour exchange) live only inside PDP accordions.",
+      "evidence": ["R-05", "R-06", "R-07", "R-13", "R-14", "R-27"],
+      "why": "Search engines and AI answer engines can only cite what is written plainly on crawlable pages. Questions like “how does the IRONIX vest fit?” have no page that answers them directly.",
+      "fix": [
+        "Publish a sizing and fit guide and a care guide as articles, and link them from the PDPs.",
+        "Rebuild /pages/faqs with a real H1, a meta description and question-style headings (fit, fabric, shipping, exchange).",
+        "Mirror the 3 to 5 key PDP facts as visible text above the fold, not only in accordions."
+      ],
+      "impact": 4,
+      "effort": 3,
+      "pin": null
+    }
+  ],
+  "alsoObserved": [
+    { "text": "The homepage hero image winter-drop.webp has no alt attribute (Lighthouse image-alt fails).", "evidence": ["R-33", "R-45"], "url": "https://ironix.in/" },
+    { "text": "og:image uses http:// (og:image:secure_url is https).", "evidence": ["R-32"], "url": "https://ironix.in/" },
+    { "text": "Lighthouse accessibility failures: color-contrast, aria-prohibited-attr, aria-hidden-focus (home) and button-name, heading-order (PDP).", "evidence": ["R-45"], "url": "https://ironix.in/products/the-keeper-black" },
+    { "text": "Handle naming is inconsistent: ribbed-vest-combo-green-maroon vs ribbed-vests-combo-… for the other nine combos.", "evidence": ["R-02"], "url": "https://ironix.in/products/ribbed-vest-combo-green-maroon" },
+    { "text": "Good practice: the unfinished /pages/women is noindex,nofollow, and robots.txt and sitemaps are clean defaults.", "evidence": ["R-10", "R-11", "R-12"], "url": "https://ironix.in/pages/women", "positive": true }
+  ],
+  "lighthouse": [
+    { "url": "https://ironix.in/", "performance": 44, "accessibility": 84, "bestPractices": 73, "seo": 92, "lcp": "5.6 s", "tbt": "3,300 ms", "cls": "0.003", "weight": "4,439 KiB" },
+    { "url": "https://ironix.in/products/the-keeper-black", "performance": 51, "accessibility": 87, "bestPractices": 73, "seo": 100, "lcp": "4.0 s", "tbt": "3,970 ms", "cls": "0.01", "weight": "4,455 KiB" }
+  ]
+}

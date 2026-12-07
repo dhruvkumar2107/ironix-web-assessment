@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ironix.in/collections/rib-tanks</loc>
+    <lastmod>2026-12-07T17:50:28+05:30</lastmod>
+    <changefreq>daily</changefreq>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0748/2841/5115/collections/WhatsAppImage2026-08-25at5.25.45PM.jpg?v=1794650892</image:loc>
+      <image:title>The Keeper</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ironix.in/collections/combo-ribs</loc>
+    <lastmod>2026-12-01T16:31:47+05:30</lastmod>
+    <changefreq>daily</changefreq>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0748/2841/5115/collections/Dual_Model_Ribbed_Tanktop_Showcase.png?v=1794650809</image:loc>
+      <image:title>The Keeper Combo Packs</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ironix.in/collections/men</loc>
+    <lastmod>2026-12-07T17:50:28+05:30</lastmod>
+    <changefreq>daily</changefreq>
+    <image:image>
+      <image:loc>https://cdn.shopify.com/s/files/1/0748/2841/5115/collections/Ironix-Drop1-Mobile.webp?v=1795784499</image:loc>
+      <image:title>Men</image:title>
+    </image:image>
+  </url>
+</urlset>

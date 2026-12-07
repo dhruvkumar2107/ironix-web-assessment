@@ -1,0 +1,146 @@
+[
+ {
+  "url": "https://ironix.in/",
+  "status": 200,
+  "domContentLoaded": 4159,
+  "load": 5152,
+  "requests": 292,
+  "transferKB": 2916,
+  "thirdPartyHosts": [
+   "fonts.googleapis.com",
+   "magic-plugins.razorpay.com",
+   "www.googletagmanager.com",
+   "connect.facebook.net",
+   "shop.app",
+   "lumberjack.razorpay.com",
+   "www.merchant-center-analytics.goog",
+   "www.google-analytics.com",
+   "checkout.razorpay.com",
+   "api.razorpay.com"
+  ],
+  "consoleErrors": []
+ },
+ {
+  "url": "https://ironix.in/products/the-keeper-black",
+  "status": 200,
+  "domContentLoaded": 958,
+  "load": 1963,
+  "requests": 442,
+  "transferKB": 1021,
+  "thirdPartyHosts": [
+   "magic-plugins.razorpay.com",
+   "www.googletagmanager.com",
+   "connect.facebook.net",
+   "cdn.judge.me",
+   "www.merchant-center-analytics.goog",
+   "www.google-analytics.com",
+   "lumberjack.razorpay.com",
+   "checkout.razorpay.com",
+   "api.razorpay.com",
+   "checkout-static-next.razorpay.com",
+   "cdn.razorpay.com"
+  ],
+  "consoleErrors": []
+ },
+ {
+  "url": "https://ironix.in/products/ribbed-vests-combo-green-black",
+  "status": 200,
+  "domContentLoaded": 750,
+  "load": 1722,
+  "requests": 459,
+  "transferKB": 388,
+  "thirdPartyHosts": [
+   "magic-plugins.razorpay.com",
+   "www.googletagmanager.com",
+   "connect.facebook.net",
+   "cdn.judge.me",
+   "www.merchant-center-analytics.goog",
+   "www.google-analytics.com",
+   "lumberjack.razorpay.com",
+   "checkout.razorpay.com",
+   "api.razorpay.com",
+   "cdn.razorpay.com",
+   "checkout-static-next.razorpay.com"
+  ],
+  "consoleErrors": []
+ },
+ {
+  "url": "https://ironix.in/products/the-keeper-trio-black-maroon-green",
+  "status": 200,
+  "domContentLoaded": 702,
+  "load": 1336,
+  "requests": 469,
+  "transferKB": 464,
+  "thirdPartyHosts": [
+   "magic-plugins.razorpay.com",
+   "www.googletagmanager.com",
+   "connect.facebook.net",
+   "cdn.judge.me",
+   "www.merchant-center-analytics.goog",
+   "www.google-analytics.com",
+   "lumberjack.razorpay.com",
+   "checkout.razorpay.com",
+   "api.razorpay.com",
+   "cdn.razorpay.com",
+   "checkout-static-next.razorpay.com"
+  ],
+  "consoleErrors": []
+ },
+ {
+  "url": "https://ironix.in/collections/men",
+  "status": 200,
+  "domContentLoaded": 1118,
+  "load": 1752,
+  "requests": 364,
+  "transferKB": 1625,
+  "thirdPartyHosts": [
+   "www.googletagmanager.com",
+   "connect.facebook.net",
+   "magic-plugins.razorpay.com",
+   "www.merchant-center-analytics.goog",
+   "www.google-analytics.com",
+   "lumberjack.razorpay.com",
+   "checkout.razorpay.com",
+   "api.razorpay.com"
+  ],
+  "consoleErrors": []
+ },
+ {
+  "url": "https://ironix.in/collections/combo-ribs",
+  "status": 200,
+  "domContentLoaded": 807,
+  "load": 1181,
+  "requests": 315,
+  "transferKB": 23,
+  "thirdPartyHosts": [
+   "magic-plugins.razorpay.com",
+   "www.googletagmanager.com",
+   "connect.facebook.net",
+   "www.merchant-center-analytics.goog",
+   "www.google-analytics.com",
+   "lumberjack.razorpay.com",
+   "checkout.razorpay.com",
+   "api.razorpay.com"
+  ],
+  "consoleErrors": []
+ },
+ {
+  "url": "https://ironix.in/collections/rib-tanks",
+  "status": 200,
+  "domContentLoaded": 670,
+  "load": 883,
+  "requests": 326,
+  "transferKB": 23,
+  "thirdPartyHosts": [
+   "magic-plugins.razorpay.com",
+   "www.googletagmanager.com",
+   "connect.facebook.net",
+   "www.merchant-center-analytics.goog",
+   "www.google-analytics.com",
+   "lumberjack.razorpay.com",
+   "checkout.razorpay.com",
+   "api.razorpay.com"
+  ],
+  "consoleErrors": []
+ }
+]

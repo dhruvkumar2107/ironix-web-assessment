@@ -1,0 +1,59 @@
+{
+  "roadmap": [
+    {
+      "id": "T1", "finding": "A2", "phase": "Week 1", "title": "Fix the double-escaped meta description in the theme head",
+      "where": "layout/theme.liquid (Assumption: or a meta-tags snippet)", "impact": 3, "effort": 1, "owner": "Theme dev", "time": "30 min"
+    },
+    {
+      "id": "T2", "finding": "A3", "phase": "Week 1", "title": "Permanent homepage H1 + title that says “ribbed vests for men”",
+      "where": "Theme section setting + Online Store › Preferences", "impact": 4, "effort": 1, "owner": "Theme dev + marketing", "time": "1 h"
+    },
+    {
+      "id": "T3", "finding": "A3", "phase": "Week 1–2", "title": "H1 + unique intro copy on all 3 collections and the FAQ page",
+      "where": "sections/main-collection-banner.liquid, Admin › Collections", "impact": 4, "effort": 2, "owner": "Theme dev + copy", "time": "½ day"
+    },
+    {
+      "id": "T4", "finding": "A4", "phase": "Week 2", "title": "Complete Product JSON-LD + trio SKUs + organisation sameAs",
+      "where": "snippets/product-jsonld.liquid, Admin › Products", "impact": 3, "effort": 2, "owner": "Theme dev", "time": "½ day"
+    },
+    {
+      "id": "T5", "finding": "A1", "phase": "Week 2–4", "title": "App and pixel audit: remove expired or duplicate scripts, then re-measure",
+      "where": "Theme editor › App embeds, Settings › Customer events", "impact": 5, "effort": 3, "owner": "Dev + marketing", "time": "2–3 days"
+    },
+    {
+      "id": "T6", "finding": "A5", "phase": "Week 3–6", "title": "Fit guide, care guide and a rebuilt FAQ as crawlable answer content",
+      "where": "Online Store › Blog posts, /pages/faqs", "impact": 4, "effort": 3, "owner": "Content", "time": "1 week"
+    },
+    {
+      "id": "T7", "finding": "A4", "phase": "Ongoing", "title": "Review collection (post-purchase email) so rating markup becomes honest",
+      "where": "Judge.me settings", "impact": 3, "effort": 2, "owner": "CRM", "time": "Setup ½ day"
+    },
+    {
+      "id": "T8", "finding": "R-32/33", "phase": "Week 1", "title": "Alt text on the hero image + og:image over https",
+      "where": "Theme editor image settings, theme.liquid", "impact": 2, "effort": 1, "owner": "Theme dev", "time": "30 min"
+    }
+  ],
+  "aiDiscovery": [
+    {
+      "step": "Write the facts down where crawlers can read them",
+      "do": "Put fit (“body-hugging, size up by one”), fabric (220 GSM, 95% cotton / 5% elastane), price per pack and the 48-hour exchange rule in visible text on PDPs, collections and a real FAQ. Mirror them in Product and Organization JSON-LD.",
+      "sound": "Clear, consistent and crawlable facts help Google rich results and help any system that reads the page to answer accurately.",
+      "unverified": "No AI engine publishes a rule that structured data or FAQ markup earns a citation. Treat any “schema = AI ranking” claim as unproven.",
+      "evidence": ["R-05", "R-06", "R-07", "R-30"]
+    },
+    {
+      "step": "Keep access open and the store's own agent files accurate",
+      "do": "robots.txt already allows public pages for all user agents, and Shopify serves /agents.md and a UCP endpoint. Don't add blocks for AI crawlers unless that's a deliberate choice. Submit the sitemap to Google Search Console and Bing Webmaster Tools.",
+      "sound": "Pages that aren't crawled can't be quoted. Sitemap submission and crawl monitoring are standard, measurable hygiene.",
+      "unverified": "/llms.txt is currently generic Shopify text (R-13). Whether major AI engines read llms.txt at all is not confirmed, and I haven't verified that a merchant can customise it on Shopify. Don't invest heavily in it.",
+      "evidence": ["R-11", "R-12", "R-13"]
+    },
+    {
+      "step": "Earn corroboration away from the site",
+      "do": "Collect real reviews (Judge.me shows 0 today), add sameAs for Instagram and Facebook, and list the catalogue in Google Merchant Center via the Google & YouTube channel app.",
+      "sound": "Reviews and consistent brand identity across profiles are trust signals people and systems can check, and Merchant Center free listings are an established Google surface.",
+      "unverified": "There's no guaranteed path to being named in ChatGPT, Gemini or Perplexity answers. Any vendor promising placement is selling an assumption.",
+      "evidence": ["R-09", "R-31"]
+    }
+  ]
+}
