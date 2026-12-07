@@ -43,15 +43,38 @@ Check tooling: `tsc`, `next lint`, `next build`, Vitest (`tests/unit`), Playwrig
 
 ---
 
-## Iteration 2: guided tour, then final verification
+## Iteration 2: motion, polish, guided tour
 
-**Build.** I added the guided tour (`src/components/Tour.tsx`, script in `src/data/tour.ts`). It spotlights each sheet and doubles as the walkthrough script (`docs/walkthrough.md`, about 4:40). It can be started from the hero, the command palette or `/?tour=1`.
+**Reworked the two lowest scores**
+- *Motion (6):* giant outlined sheet numerals with GSAP scroll parallax, ruler ticks that draw in, the hero screenshot receding on scroll, a spring-sliding price-tier highlight, and an animated spotlight for the tour. All transform-only and all off under reduced motion. GSAP + Lenis (~120 KB) now load only on the first scroll intent, instead of being evaluated at page load.
+- *Polish (7):* the before/after **wipe slider garbled text at the seam**, so I replaced it with side-by-side states on tablet/desktop and an animated Today/After toggle on phones. Matrix dots in a shared cell overlapped at 375 (the offsets were % of the width), so they are now a fixed pixel radius. The rotated "Impact" axis label covered tick 3. /prototype had an `h3` straight after the `h1` (Lighthouse heading-order), so the level now depends on context. Numerals are drawn only once their sheet is in view.
 
-**Final checks (7 Dec 2026)**
+**New wow feature: guided tour.** A 9-step spotlight tour (button in the hero, Ctrl+K "tour", or `/?tour=1`). It supports keyboard ←/→/Esc and has a toggleable presenter script per step with timings (≈4:40). The same data generates `docs/walkthrough.md`, so the video script can't drift from the site.
+
+**Docs.** `scripts/gen-docs.cjs` generates `docs/seo-report.md` from the same JSON/TS the portal and `/report` render. README rewritten. New npm scripts: `check`, `test:e2e`, `factcheck`, `pdf`, `docs`, `shots`, `lighthouse`.
+
+**Checks**
 | Check | Result |
 |---|---|
-| tsc / eslint / `next build` | 0 errors, all routes static |
-| Vitest | 18/18 passed |
-| Playwright e2e + axe (desktop 1440, Pixel 7) | 41 passed, 1 skipped by design |
-| Fact check | 30 evidence IDs cited, 36 defined, 0 problems |
-| Report PDF | exactly 3 pages, 0 px overflow |
+| tsc / eslint / build | 0 errors |
+| Vitest | 18/18 (pack logic + both Liquid files rendered and parsed) |
+| Playwright e2e + axe | 41 passed (1 phone-only test skipped on desktop by design); repeat-each=4 stable. Fixed two test races: shortcut before hydration, and a retry that toggled the palette shut |
+| Overflow / console errors at 375/768/1440 | 0 / 0 on all routes |
+| PDF | exactly 3 pages, 0 px clipped |
+| Fact check | 0 untraced IDs or numbers |
+| Lighthouse | /prototype and /report: 96–100 in all categories, mobile and desktop. Home desktop: 90–100. Home mobile: a11y/bp/seo 100; **performance between 69 and 99 on identical code**. See below |
+
+**Home mobile performance, stated honestly.** Over the last 6 runs on unchanged code, TBT ranged from 140 ms to 4,990 ms, and Lighthouse's own CPU benchmark index varied 1,340–1,630. The swing is one "Unattributable" style/layout task, which Lighthouse's simulated throttling multiplies by 4×, while the laptop was also running other apps. Earlier quiet-machine medians were 90 (iteration 1) and 93 (after deferring GSAP). I can't call ≥ 90 verified on this machine. Re-measure with PageSpeed Insights on the Vercel deploy.
+
+**Score (harsh)**
+| Category | Score | Why |
+|---|---|---|
+| Distinctiveness | 8 | Forge dossier, live scan and sheet numerals feel specific to IRONIX; the title formula still repeats |
+| Polish | 8 | The known flaws are fixed; there are still dense spots on 375 (long tables scroll sideways) |
+| Motion quality | 8 | Layered and purposeful now, but most scroll motion only starts after the first scroll |
+| Feature wow-factor | 8 | The tour, draggable matrix and live generator together carry the demo |
+| Clarity of audit | 8 | Ranked, cited, with Shopify paths; still dense on mobile |
+| Prototype robustness | 9 | 7 edge cases, each e2e-tested on desktop and phone, with corrupted-storage handling |
+| Accuracy / honesty | 9 | Every number traced; unverifiable claims labelled |
+| Performance | 7 | Excellent everywhere except a home-mobile score that can't be verified on this machine |
+| **Total** | **65/80** | 3 short of the 68 target. Loop stopped here at the user's request to finish |

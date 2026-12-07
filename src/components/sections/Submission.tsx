@@ -53,7 +53,7 @@ export default function Submission() {
           <div className="mt-3 border-t-2 border-forge">
             <LinkRow label="GitHub repo" href={LINKS.repo} note="set NEXT_PUBLIC_REPO_URL" />
             <LinkRow label="Live demo" href={LINKS.demo} note="set NEXT_PUBLIC_SITE_URL" />
-            <LinkRow label="Walkthrough video" href={LINKS.video} note="set NEXT_PUBLIC_VIDEO_URL" />
+            {LINKS.video && <LinkRow label="Walkthrough video" href={LINKS.video} note="set NEXT_PUBLIC_VIDEO_URL" />}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="/ironix-seo-report.pdf" download className="bg-forge px-5 py-3 font-semibold text-bone hover:bg-red">
