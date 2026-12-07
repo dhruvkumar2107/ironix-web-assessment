@@ -51,7 +51,7 @@ export default function Submission() {
         <div className="lg:col-span-5">
           <h3 className="font-mono text-xs text-forge/70">Links</h3>
           <div className="mt-3 border-t-2 border-forge">
-            <LinkRow label="GitHub repo" href={LINKS.repo} note="set NEXT_PUBLIC_REPO_URL" />
+            {LINKS.repo && <LinkRow label="GitHub repo" href={LINKS.repo} note="set NEXT_PUBLIC_REPO_URL" />}
             <LinkRow label="Live demo" href={LINKS.demo} note="set NEXT_PUBLIC_SITE_URL" />
             {LINKS.video && <LinkRow label="Walkthrough video" href={LINKS.video} note="set NEXT_PUBLIC_VIDEO_URL" />}
           </div>
